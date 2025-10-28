@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Startup Assistant - AI for Her</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <h1>AI for Her</h1>
+                    <span class="tagline">Startup Assistant</span>
+                </div>
+                <div class="header-actions">
+                    <button id="profileBtn" class="btn btn-outline">
+                        <i class="fas fa-user"></i> Profile
+                    </button>
+                    <button id="settingsBtn" class="btn btn-outline">
+                        <i class="fas fa-cog"></i> Settings
+                    </button>
+                    <select id="languageSelect" class="language-select">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="hi">🇮🇳 Hindi</option>
+                        <option value="mr">🇮🇳 Marathi</option>
+                        <option value="ta">🇮🇳 Tamil</option>
+                        <option value="te">🇮🇳 Telugu</option>
+                        <option value="bn">🇮🇳 Bengali</option>
+                        <option value="gu">🇮🇳 Gujarati</option>
+                        <option value="pa">🇮🇳 Punjabi</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-lightbulb"></i> Quick Start</h3>
+            </div>
+            
+            <div class="quick-actions">
+                <h4>Popular Categories</h4>
+                <div class="category-grid">
+                    <button class="category-item" data-category="tech">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>Tech & Digital</span>
+                    </button>
+                    <button class="category-item" data-category="health">
+                        <i class="fas fa-heart"></i>
+                        <span>Health & Wellness</span>
+                    </button>
+                    <button class="category-item" data-category="education">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Education</span>
+                    </button>
+                    <button class="category-item" data-category="creative">
+                        <i class="fas fa-palette"></i>
+                        <span>Creative Arts</span>
+                    </button>
+                    <button class="category-item" data-category="retail">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span>Retail & E-commerce</span>
+                    </button>
+                    <button class="category-item" data-category="consulting">
+                        <i class="fas fa-handshake"></i>
+                        <span>Consulting</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h4>Quick Actions</h4>
+                <button class="quick-action" data-action="personalized">
+                    <i class="fas fa-user-star"></i> Get Personalized Ideas
+                </button>
+                <button class="quick-action" data-action="lowbudget">
+                    <i class="fas fa-coins"></i> Low Budget Ideas
+                </button>
+                <button class="quick-action" data-action="online">
+                    <i class="fas fa-globe"></i> Online Business Ideas
+                </button>
+                <button class="quick-action" data-action="worklife">
+                    <i class="fas fa-balance-scale"></i> Work-Life Balance
+                </button>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="inspiration-quote">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"The way to get started is to quit talking and begin doing."</p>
+                    <span>- Walt Disney</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Chat Area -->
+        <main class="chat-container">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <h2><i class="fas fa-comments"></i> Startup Ideas Chat</h2>
+                    <p>Tell me about your background, interests, and let's find the perfect startup idea for you!</p>
+                </div>
+                <div class="chat-controls">
+                    <button id="ttsToggleBtn" class="control-btn tts-active" title="Text-to-Speech ON">
+                        <i class="fas fa-volume-up"></i>
+                    </button>
+                    <button id="clearChatBtn" class="control-btn">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message welcome-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            <h3>👋 Welcome to your AI Startup Assistant!</h3>
+                            <p>I'm here to help you discover amazing startup opportunities that match your unique background and interests.</p>
+                            
+                            <div class="welcome-features">
+                                <div class="feature">
+                                    <i class="fas fa-user-graduate"></i>
+                                    <span>Personalized suggestions based on your education & experience</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Market insights and business models</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-road"></i>
+                                    <span>Step-by-step guidance to get started</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-female"></i>
+                                    <span>Focus on women-centric opportunities</span>
+                                </div>
+                            </div>
+
+                            <p><strong>To get started:</strong> Tell me about your background, skills, interests, or simply ask "What startup ideas would work for me?"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Tell me about your background, skills, or ask for startup ideas..."
+                        rows="1"
+                    ></textarea>
+                    <div class="input-actions">
+                        <button id="voiceBtn" class="input-btn" title="Voice Input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button id="sendBtn" class="input-btn send-btn" title="Send Message" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user"></i> Your Profile</h3>
+                <button id="closeProfileBtn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="education">Education Background</label>
+                        <input type="text" id="education" placeholder="e.g., MBA, Engineering, Arts...">
+                    </div>
+                    <div class="form-group">
+                        <label for="experience">Work Experience</label>
+                        <textarea id="experience" placeholder="Describe your professional experience..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="interests">Industry Interests</label>
+                        <input type="text" id="interests" placeholder="e.g., Technology, Health, Education...">
+                    </div>
+                    <div class="form-group">
+                        <label for="skills">Key Skills</label>
+                        <input type="text" id="skills" placeholder="e.g., Marketing, Coding, Design...">
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="Your city/region">
+                    </div>
+                    <div class="form-group">
+                        <label for="budget">Investment Budget</label>
+                        <select id="budget">
+                            <option value="">Select budget range</option>
+                            <option value="under-10k">Under ₹10,000</option>
+                            <option value="10k-50k">₹10,000 - ₹50,000</option>
+                            <option value="50k-1l">₹50,000 - ₹1,00,000</option>
+                            <option value="1l-5l">₹1,00,000 - ₹5,00,000</option>
+                            <option value="above-5l">Above ₹5,00,000</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="timeCommitment">Time Commitment</label>
+                        <select id="timeCommitment">
+                            <option value="">Select time availability</option>
+                            <option value="part-time">Part-time (few hours daily)</option>
+                            <option value="full-time">Full-time</option>
+                            <option value="weekends">Weekends only</option>
+                            <option value="flexible">Flexible schedule</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="saveProfileBtn" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Profile
+                        </button>
+                        <button type="button" id="cancelProfileBtn" class="btn btn-secondary">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-cog"></i> Settings</h3>
+                <button id="closeSettingsBtn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="ttsEnabled" checked>
+                        <span class="checkmark"></span>
+                        Enable Text-to-Speech
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="voiceInputEnabled" checked>
+                        <span class="checkmark"></span>
+                        Enable Voice Input
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="darkModeEnabled">
+                        <span class="checkmark"></span>
+                        Dark Mode
+                    </label>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">
+                        <input type="checkbox" id="autoScrollEnabled" checked>
+                        <span class="checkmark"></span>
+                        Auto-scroll Messages
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button id="saveSettingsBtn" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                    <button id="cancelSettingsBtn" class="btn btn-secondary">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="successToast" class="toast toast-success">
+        <i class="fas fa-check-circle"></i>
+        <span id="successMessage">Success!</span>
+    </div>
+
+    <div id="errorToast" class="toast toast-error">
+        <i class="fas fa-exclamation-circle"></i>
+        <span id="errorMessage">Error!</span>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-rocket"></i>
+            <p>Generating startup ideas...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
